@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الدكتور محمد حويله - اللغة العربية</title>
+    <style>
+         :root {
+            /* هوية لغوية فخمة: كحلي وقور مع ذهبي ملكي وعسلي دافئ */
+            --primary-color: #1b263b;
+            --secondary-color: #e0a96d;
+            --accent-color: #8c1c13;
+            --bg-color: #f7f5f0;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --arabic-green: #2d6a4f;
+            --whatsapp-color: #25D366;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #0d1b2a);
+            color: #ffffff;
+            text-align: center;
+            padding: 50px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+        /* خلفية بنقوش الحروف والنحو العربي */
+        
+        header::before {
+            content: "أَنَا البَحرُ فِي أَحشَائِهِ الدُّرُّ كَامِنٌ | ممتدٌ ومرفوعٌ ومجرورٌ";
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            opacity: 0.08;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        }
+        
+        header p {
+            margin: 15px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .bio-section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            border-right: 8px solid var(--secondary-color);
+            position: relative;
+        }
+        
+        .bio-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            /* شكل دائري ملكي للمدرس */
+            object-fit: cover;
+            border: 4px solid var(--secondary-color);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .bio-text h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 2rem;
+            border-bottom: 2px dashed #e0e0e0;
+            padding-bottom: 10px;
+        }
+        
+        .bio-text p {
+            line-height: 1.8;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+        
+        .schedule-section {
+            margin-bottom: 30px;
+        }
+        
+        .schedule-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .schedule-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .location-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            /* جعل الكارد قابل للضغط */
+        }
+        
+        .location-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(224, 169, 109, 0.3);
+            border-color: var(--secondary-color);
+        }
+        
+        .location-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 3px double var(--secondary-color);
+            padding-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .schedule-item .icon {
+            font-size: 1.3rem;
+            margin-left: 12px;
+            color: var(--accent-color);
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+        
+        .tab-btn {
+            background-color: #eae6df;
+            border: 2px solid transparent;
+            padding: 15px 35px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tab-btn.active,
+        .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(27, 38, 59, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 22px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: #fafbfc;
+            transition: all 0.3s;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(224, 169, 109, 0.2);
+        }
+        
+        button.btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), #2c3e50);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            padding: 15px 22px;
+            font-size: 17px;
+            cursor: pointer;
+            border-radius: 10px;
+            width: 100%;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(27, 38, 59, 0.2);
+        }
+        
+        button.btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(27, 38, 59, 0.3);
+            background: linear-gradient(135deg, var(--secondary-color), #c99355);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+        }
+        
+        table,
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+        }
+        
+        th,
+        td {
+            padding: 16px;
+            text-align: center;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #fcfbfa;
+        }
+        
+        .teacher-auth {
+            max-width: 450px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 35px;
+            border: 2px dashed var(--secondary-color);
+            border-radius: 15px;
+            background: #ffffff;
+        }
+        
+        .result-card {
+            background: #fffdf9;
+            border-right: 6px solid var(--secondary-color);
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        }
+        
+        .control-row {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        
+        .control-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .add-student-box {
+            background: #fdfbf7;
+            border: 1px solid #e8e2d5;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+        }
+        
+        .settings-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .btn-change-pass {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        
+        .btn-change-pass:hover {
+            background: #6b120c;
+        }
+        
+        .btn-whatsapp {
+            background-color: var(--whatsapp-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .bio-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .tabs,
+            .control-row {
+                flex-direction: column;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            .schedule-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>منصة البيان التعليمية</h1>
+        <p>✨ سبيلك الأضمن للبلاغة والفصاحة والدرجة النهائية في اللغة العربية مع الدكتور محمد حويله ✨</p>
+    </header>
+
+    <div class="container">
+
+        <!-- قسم السيرة الذاتية بعد تحديثه للعربية والنحو -->
+        <div class="bio-section">
+            <img src="hawiela.jpeg" alt="الدكتور محمد حويله" class="bio-img">
+            <div class="bio-text">
+                <h2>الدكتور : محمد حويله</h2>
+                <p><strong>التخصص:</strong> خبير ورائد تدريس اللغة العربية والعلوم اللغوية والنحوية للمراحل التعليمية المختلفة بأسلوب علمي تفاعلي حديث.</p>
+                <p><strong>الخبرة والأسلوب:</strong> تبسيط النحو العربي من الصفر حتى الإتقان، تأسيس قواعد البلاغة، تذوق الجمال الأدبي ومساعدة الطلاب على صياغة الإجابات النموذجية بالفهم والتحليل الإبداعي بعيداً عن الحفظ العقيم.</p>
+                <p><strong>المراحل التعليمية:</strong> متخصص في مناهج المرحلة الإعدادية والثانوية العامة بجميع فروعها.</p>
+            </div>
+        </div>
+
+        <div class="schedule-section">
+            <h2 class="schedule-title">📚 مقرات ومواعيد المحاضرات اللغوية <br><span style="font-size: 14px; color: var(--accent-color); font-weight: normal;">(اضغط على المقر لعرض وإدارة طلابه مباشرة)</span></h2>
+            <div class="schedule-cards">
+
+                <!-- تمت إضافة onclick لفلترة الطلاب بحسب المقر مباشرة -->
+                <div class="location-card" onclick="selectLocationAndGo('كفرششتا')">
+                    <h3>📍 مقر كفرششتا وششتا </h3>
+                    <div class="schedule-item">
+                        <span class="icon">🏫</span>
+                        <p>مخصص لطلاب منطقة كفرششتاوششتا </p>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="icon">🗓️</span>
+                        <p><strong>الأيام:</strong> الأحد، الثلاثاء، الخميس.</p>
+                    </div>
+
+                </div>
+
+                <div class="location-card" onclick="selectLocationAndGo('شبراملس')">
+                    <h3>📍 مقر شبراملس وكفرششتا </h3>
+                    <div class="schedule-item">
+                        <span class="icon">🏫</span>
+                        <p>مخصص لطلاب منطقة شبراملس وكفرششتا .</p>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="icon">🗓️</span>
+                        <p><strong>الأيام:</strong> السبت، الاثنين، الأربعاء.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-student-view" onclick="openTab('student-view')">📊 سجل درجاتي وأدائي الشامل (للطالب)</button>
+            <button class="tab-btn" id="tab-teacher-dash" onclick="openTab('teacher-dash')">🔐 بوابة الدكتور محمد حويله الخاصة</button>
+        </div>
+
+        <div id="student-view" class="tab-content active">
+            <h2>🔍 الاستعلام برقم كود الطالب (ID)</h2>
+            <div class="form-group">
+                <label>أدخل رقم الـ ID الخاص بك والمستلم من سكرتارية الدكتور محمد حويله لمشاهدة تفاصيل درجاتك، غيابك، والتوجيهات:</label>
+                <input type="text" id="searchId" placeholder="أدخل كود الطالب الخاص بك هنا...">
+            </div>
+            <button onclick="searchStudentGrade()" class="btn-submit">عرض كشف الدرجات الشامل</button>
+            <div id="studentResultArea"></div>
+        </div>
+
+        <div id="teacher-dash" class="tab-content">
+
+            <div id="authArea" class="teacher-auth">
+                <h2>بوابة الأستاذ السرية</h2>
+                <p style="font-size: 14px; color: #666; margin-bottom: 20px;">الرجاء إدخال كلمة المرور لرصد درجات الطلاب وضبط الإعدادات</p>
+                <div class="form-group">
+                    <input type="password" id="teacherPass" placeholder="أدخل كلمة المرور السرية">
+                </div>
+                <button onclick="checkPassword()" class="btn-submit">تسجيل الدخول الآمن</button>
+            </div>
+
+            <div id="teacherContent" style="display: none;">
+                <div class="settings-bar">
+                    <h2>لوحة التحكم والمتابعة - د/ محمد حويله</h2>
+                    <button onclick="changeSystemPassword()" class="btn-change-pass">⚙️ تعديل كلمة المرور</button>
+                </div>
+
+                <div class="add-student-box">
+                    <h3 style="margin-top:0; color:var(--primary-color);">✍️ قيد طالب جديد بالقوائم:</h3>
+                    <div class="control-row" style="align-items: flex-end;">
+                        <div class="form-group">
+                            <label>اسم الطالب بالكامل:</label>
+                            <input type="text" id="newStudentName" placeholder="اكتب الاسم كاملاً">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم هاتف ولي الأمر:</label>
+                            <input type="tel" id="newStudentPhone" placeholder="مثال: 01012345678">
+                        </div>
+                        <div class="form-group">
+                            <label>الصف الدراسي:</label>
+                            <select id="newStudentGrade">
+                                <option value="">-- اختر الصف الدراسي --</option>
+                                <option value="1-prep">الأول الإعدادي</option>
+                                <option value="2-prep">الثاني الإعدادي</option>
+                                <option value="3-prep">الثالث الإعدادي</option>
+                                <option value="1-sec">الأول الثانوي</option>
+                                <option value="2-sec">الثاني الثانوي</option>
+                                <option value="3-sec">الثالث الثانوي</option>
+                            </select>
+                        </div>
+                        <!-- تم إضافة حقل تحديد مقر الطالب الجديد -->
+                        <div class="form-group">
+                            <label>مقر الدراسة:</label>
+                            <select id="newStudentLocation">
+                                <option value="كفرششتا">كفرششتا</option>
+                                <option value="شبراملس">شبراملس</option>
+                                <option value="ششتا">ششتا</option>
+                            </select>
+                        </div>
+                        <div style="flex:0.5; min-width:150px; margin-bottom: 20px;">
+                            <button onclick="addStudentByTeacher()" class="btn-submit" style="background: var(--primary-color);">تسجيل وحفظ الطالب</button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid var(--secondary-color); margin: 25px 0;">
+
+                <div class="control-row">
+                    <div class="form-group">
+                        <label>تصفية بحسب الصف الدراسي:</label>
+                        <select id="filterGrade" onchange="loadStudentsByGrade()">
+                            <option value="">-- اختر الصف التعليمي --</option>
+                            <option value="1-prep">الأول الإعدادي</option>
+                            <option value="2-prep">الثاني الإعدادي</option>
+                            <option value="3-prep">الثالث الإعدادي</option>
+                            <option value="1-sec">الأول الثانوي</option>
+                            <option value="2-sec">الثاني الثانوي</option>
+                            <option value="3-sec">الثالث الثانوي</option>
+                        </select>
+                    </div>
+
+                    <!-- تمت إضافة فلتر المقر في لوحة التحكم -->
+                    <div class="form-group">
+                        <label>تصفية بحسب المقر:</label>
+                        <select id="filterLocation" onchange="loadStudentsByGrade()">
+                            <option value="الكل">كل المقرات</option>
+                            <option value="كفرششتا">كفرششتا</option>
+                            <option value="شبراملس">شبراملس</option>
+                             <option value="ششتا">ششتا</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>اختر الشهر المراد رصده:</label>
+                        <select id="filterMonth" onchange="loadStudentsByGrade()">
+                            <option value="أكتوبر">شهر 10 (أكتوبر)</option>
+                            <option value="نوفمبر">شهر 11 (نوفمبر)</option>
+                            <option value="ديسمبر">شهر 12 (ديسمبر)</option>
+                            <option value="يناير">شهر 1 (يناير)</option>
+                            <option value="فبراير">شهر 2 (فبراير)</option>
+                            <option value="مارس">شهر 3 (مارس)</option>
+                            <option value="أبريل">شهر 4 (أبريل)</option>
+                            <option value="مايو">شهر 5 (مايو)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <table id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>كود الطالب (ID)</th>
+                            <th>اسم الطالب</th>
+                            <th>المقر</th>
+                            <th>درجة اللغة العربية</th>
+                            <th>عدد أيام الغياب</th>
+                            <th>المصاريف الشهرية</th>
+                            <th>ملاحظات وتوجيهات "الدكتور حويله"</th>
+                            <th>تثبيت الشهر</th>
+                            <th>التواصل</th>
+                            <th>إجراء الحذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="10">يرجى تحديد الصف الدراسي لبدء تصفية القوائم والتحكم في البيانات.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            const targetBtn = document.getElementById('tab-' + tabId);
+            if (targetBtn) {
+                targetBtn.classList.add('active');
+            }
+        }
+
+        // تسجيل الدخول والتحقق
+        function checkPassword() {
+            const inputPass = document.getElementById('teacherPass').value;
+            const savedPass = localStorage.getItem('platform_howeila_password') || "howeila2026";
+
+            if (inputPass === savedPass) {
+                document.getElementById('authArea').style.display = 'none';
+                document.getElementById('teacherContent').style.display = 'block';
+                return true;
+            } else {
+                alert("تنبيه: الكود السري خاطئ! هذا القسم مخصص للدكتور محمد حويله فقط.");
+                return false;
+            }
+        }
+
+        // عند الضغط على كارت المقر في الأعلى
+        function selectLocationAndGo(locationName) {
+            openTab('teacher-dash');
+
+            const isAuthorized = document.getElementById('teacherContent').style.display === 'block';
+            if (!isAuthorized) {
+                alert("برجاء تسجيل الدخول أولاً في بوابة الدكتور محمد حويله للوصول لطلاب مقر " + locationName);
+                document.getElementById('teacherPass').focus();
+                return;
+            }
+
+            document.getElementById('filterLocation').value = locationName;
+            document.getElementById('newStudentLocation').value = locationName;
+
+            if (!document.getElementById('filterGrade').value) {
+                alert("تم اختيار مقر " + locationName + " بنجاح! الرجاء اختيار الصف الدراسي من الأسفل لعرض الطلاب.");
+                document.getElementById('filterGrade').focus();
+            } else {
+                loadStudentsByGrade();
+            }
+        }
+
+        function changeSystemPassword() {
+            const newPass = prompt("أدخل كلمة المرور الجديدة التي ترغب في تعيينها للمنصة:");
+            if (newPass && newPass.trim() !== "") {
+                localStorage.setItem('platform_howeila_password', newPass.trim());
+                alert("تم تحديث كلمة المرور بنجاح! يرجى استخدامها في المرات القادمة.");
+            } else if (newPass !== null) {
+                alert("خطأ: لا يمكن تعيين كلمة مرور فارغة.");
+            }
+        }
+
+        let students = JSON.parse(localStorage.getItem('students_arabic_howeila_data')) || [];
+
+        const scholasticMonths = ["أكتوبر", "نوفمبر", "ديسمبر", "يناير", "فبراير", "مارس", "أبريل", "مايو"];
+
+        function getGradeText(gradeCode) {
+            const grades = {
+                "1-prep": "الأول الإعدادي",
+                "2-prep": "الثاني الإعدادي",
+                "3-prep": "الثالث الإعدادي",
+                "1-sec": "الأول الثانوي",
+                "2-sec": "الثاني الثانوي",
+                "3-sec": "الثالث الثانوي"
+            };
+            return grades[gradeCode] || gradeCode;
+        }
+
+        function generateId() {
+            let lastId = parseInt(localStorage.getItem('last_student_howeila_counter')) || 1000;
+            lastId++;
+            localStorage.setItem('last_student_howeila_counter', lastId);
+            return "MH-" + lastId;
+        }
+
+        students.forEach(s => {
+            if (!s.id) {
+                s.id = generateId();
+            }
+            if (!s.location) {
+                s.location = "كفرششتا";
+            }
+        });
+        localStorage.setItem('students_arabic_howeila_data', JSON.stringify(students));
+
+        function addStudentByTeacher() {
+            const name = document.getElementById('newStudentName').value.trim();
+            const phone = document.getElementById('newStudentPhone').value.trim();
+            const grade = document.getElementById('newStudentGrade').value;
+            const location = document.getElementById('newStudentLocation').value;
+
+            if (!name || !grade || !phone) {
+                alert("برجاء إدخال اسم الطالب، رقم هاتف ولي الأمر، واختيار الصف الدراسي والمقر!");
+                return;
+            }
+
+            if (students.find(s => s.name === name)) {
+                alert("هذا الطالب مسجل مسبقاً في القوائم!");
+                return;
+            }
+
+            let initialMonthsData = {};
+            scholasticMonths.forEach(m => {
+                initialMonthsData[m] = {
+                    score: "لم ترصد",
+                    attendance: "0",
+                    fees: "غير مدفوع",
+                    feedback: "في انتظار التقييم"
+                };
+            });
+
+            const generatedStudentId = generateId();
+
+            students.push({
+                id: generatedStudentId,
+                name: name,
+                phone: phone,
+                grade: grade,
+                location: location,
+                monthsData: initialMonthsData
+            });
+
+            localStorage.setItem('students_arabic_howeila_data', JSON.stringify(students));
+            alert("تم إدراج الطالب بنجاح!\nالاسم: " + name + "\nالمقر: " + location + "\nكود الطالب (ID): " + generatedStudentId);
+            document.getElementById('newStudentName').value = "";
+            document.getElementById('newStudentPhone').value = "";
+
+            if (document.getElementById('filterGrade').value === grade) {
+                loadStudentsByGrade();
+            }
+        }
+
+        function deleteStudent(studentId) {
+            let student = students.find(s => s.id === studentId);
+            if (student) {
+                if (confirm(`هل أنت متأكد تماماً من حذف الطالب (${student.name}) ذو الكود (${studentId}) من قاعدة البيانات؟ لا يمكن التراجع عن هذا الإجراء.`)) {
+                    students = students.filter(s => s.id !== studentId);
+                    localStorage.setItem('students_arabic_howeila_data', JSON.stringify(students));
+                    loadStudentsByGrade();
+                }
+            }
+        }
+
+        function loadStudentsByGrade() {
+            const selectedGrade = document.getElementById('filterGrade').value;
+            const selectedLocation = document.getElementById('filterLocation').value;
+            const selectedMonth = document.getElementById('filterMonth').value;
+            const tbody = document.getElementById('studentsTableBody');
+            tbody.innerHTML = "";
+
+            if (!selectedGrade) {
+                tbody.innerHTML = `<tr><td colspan="10">برجاء اختيار الصف المطلوب من الأعلى لعرض القوائم النشطة.</td></tr>`;
+                return;
+            }
+
+            let filtered = students.filter(s => s.grade === selectedGrade);
+            if (selectedLocation !== "الكل") {
+                filtered = filtered.filter(s => s.location === selectedLocation);
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10">لا يوجد طلاب مسجلين في هذا الصف الدراسي لهذا المقر (${selectedLocation}) حتى الآن.</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(student => {
+                if (!student.monthsData) student.monthsData = {};
+                if (!student.monthsData[selectedMonth]) {
+                    student.monthsData[selectedMonth] = {
+                        score: "لم ترصد",
+                        attendance: "0",
+                        fees: "غير مدفوع",
+                        feedback: "في انتظار التقييم"
+                    };
+                }
+
+                const currentMonthData = student.monthsData[selectedMonth];
+                const studentId = student.id;
+                const studentPhone = student.phone || "";
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td style="font-weight:bold; color: var(--accent-color); font-family:monospace; font-size:15px;">${studentId}</td>
+                        <td style="font-weight:bold; color: var(--primary-color); text-align:right;">${student.name}</td>
+                        <td style="font-size:13px; font-weight:bold; color: var(--arabic-green);">${student.location || 'كفرششتا'}</td>
+                        <td><input type="text" id="score-${studentId}" value="${currentMonthData.score || 'لم ترصد'}" style="width:90px; text-align:center; font-weight:bold;"></td>
+                        <td><input type="text" id="attendance-${studentId}" value="${currentMonthData.attendance || '0'}" style="width:70px; text-align:center;"></td>
+                        <td>
+                            <select id="fees-${studentId}" style="width:110px; padding:6px;">
+                                <option value="مدفوع" ${currentMonthData.fees === 'مدفوع' ? 'selected' : ''}>مدفوع ✔</option>
+                                <option value="غير مدفوع" ${currentMonthData.fees === 'غير مدفوع' ? 'selected' : ''}>غير مدفوع ❌</option>
+                                <option value="إعفاء" ${currentMonthData.fees === 'إعفاء' ? 'selected' : ''}>إعفاء 🌟</option>
+                            </select>
+                        </td>
+                        <td><input type="text" id="feed-${studentId}" value="${currentMonthData.feedback || 'في انتظار التقييم'}"></td>
+                        <td><button onclick="saveGrade('${studentId}', '${selectedMonth}')" style="background:var(--secondary-color); color:var(--primary-color); border:none; padding:8px 16px; cursor:pointer; border-radius:5px; font-weight:bold;">حفظ</button></td>
+                        <td><button onclick="sendToWhatsApp('${studentId}', '${studentPhone}', '${selectedMonth}')" class="btn-whatsapp">رسالة لولي الأمر 💬</button></td>
+                        <td><button onclick="deleteStudent('${studentId}')" style="background:#e63946; color:white; border:none; padding:6px 12px; cursor:pointer; border-radius:5px; font-size:12px;">حذف</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // إكمال وإغلاق دالة حفظ الدرجات والشهر
+        function saveGrade(studentId, month) {
+            const scoreVal = document.getElementById(`score-${studentId}`).value;
+            const attendanceVal = document.getElementById(`attendance-${studentId}`).value;
+            const feesVal = document.getElementById(`fees-${studentId}`).value;
+            const feedVal = document.getElementById(`feed-${studentId}`).value;
+
+            let student = students.find(s => s.id === studentId);
+            if (student) {
+                if (!student.monthsData) student.monthsData = {};
+                student.monthsData[month] = {
+                    score: scoreVal,
+                    attendance: attendanceVal,
+                    fees: feesVal,
+                    feedback: feedVal
+                };
+                localStorage.setItem('students_arabic_howeila_data', JSON.stringify(students));
+                alert(`تم حفظ بيانات الطالب لـ (شهر ${month}) بنجاح! ✨`);
+            } else {
+                alert("عذراً، لم يتم العثور على بيانات هذا الطالب.");
+            }
+        }
+
+        // بناء دالة إرسال التقرير لولي الأمر عبر واتساب
+        function sendToWhatsApp(studentId, phone, month) {
+            let student = students.find(s => s.id === studentId);
+            if (!student || !student.monthsData || !student.monthsData[month]) {
+                alert("بيانات الطالب غير مكتملة لإرسالها.");
+                return;
+            }
+
+            const data = student.monthsData[month];
+
+            // صياغة نص الرسالة بأسلوب لغوي راقٍ يناسب هوية المنصة
+            let message = `*تقرير المتابعة الدوري من منصة البيان التعليمية* 📚\n`;
+            message += `*تحت إشراف الدكتور محمد حويله* ✨\n\n`;
+            message += `- *اسم الطالب:* ${student.name}\n`;
+            message += `- *كود الطالب:* ${student.id}\n`;
+            message += `- *الصف الدراسي:* ${getGradeText(student.grade)}\n`;
+            message += `- *المقر:* ${student.location}\n`;
+            message += `- *تقرير شهر:* ${month}\n`;
+            message += `-----------------------------------\n`;
+            message += `📝 *درجة اللغة العربية:* ${data.score}\n`;
+            message += `❌ *عدد أيام الغياب:* ${data.attendance} أيام\n`;
+            message += `💰 *المصاريف الشهرية:* ${data.fees}\n`;
+            message += `💡 *توجيهات الدكتور محمد حويله:* ${data.feedback}\n\n`;
+            message += `نتمنى لأبنائنا دوام التميز والفصاحة! 👑`;
+
+            // تنظيف رقم الهاتف وإزالة المسافات
+            let formattedPhone = phone.replace(/\s+/g, '');
+            if (formattedPhone.startsWith('0')) {
+                formattedPhone = '2' + formattedPhone; // إضافة كود مصر الدولي تلقائياً إذا بدأ بـ 0
+            }
+
+            // فتح رابط واتساب
+            const url = `https://api.whatsapp.com/send?phone=${formattedPhone}&text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // بناء دالة استعلام الطالب عن درجاته بكافه التفاصيل والأشهر
+        function searchStudentGrade() {
+            const searchId = document.getElementById('searchId').value.trim().toUpperCase();
+            const resultArea = document.getElementById('studentResultArea');
+            resultArea.innerHTML = "";
+
+            if (!searchId) {
+                alert("يرجى إدخال كود الطالب أولاً!");
+                return;
+            }
+
+            const student = students.find(s => s.id.toUpperCase() === searchId);
+
+            if (!student) {
+                resultArea.innerHTML = `
+                    <div class="result-card" style="border-right-color: var(--accent-color);">
+                        <p style="color: var(--accent-color); font-weight: bold; font-size: 1.1rem; margin: 0;">
+                            ⚠️ عذراً، الكود البرمجي المستعلم عنه غير مدرج بقوائمنا. يرجى مراجعة سكرتارية الدكتور محمد حويله للتأكد.
+                        </p>
+                    </div>`;
+                return;
+            }
+
+            // إنشاء كشف درجات تفصيلي يعرض كافة الأشهر بجدول منظم
+            let resultHtml = `
+                <div class="result-card">
+                    <h3 style="color: var(--primary-color); margin-top: 0;">📊 كشف الأداء الشامل للبيان اللغوي</h3>
+                    <p style="margin: 5px 0;"><strong>اسم الطالـب:</strong> ${student.name}</p>
+                    <p style="margin: 5px 0;"><strong>الصف الدراسي:</strong> ${getGradeText(student.grade)}</p>
+                    <p style="margin: 5px 0;"><strong>مقر الدراسة:</strong> ${student.location}</p>
+                    
+                    <table style="margin-top: 15px;">
+                        <thead>
+                            <tr>
+                                <th>الشهر الدراسي</th>
+                                <th>الدرجة والتقييم</th>
+                                <th>أيام الغياب</th>
+                                <th>ملاحظات الدكتور حويله</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+
+            scholasticMonths.forEach(month => {
+                if (student.monthsData && student.monthsData[month]) {
+                    const data = student.monthsData[month];
+                    resultHtml += `
+                        <tr>
+                            <td style="font-weight: bold;">${month}</td>
+                            <td style="font-weight: bold; color: var(--accent-color);">${data.score}</td>
+                            <td>${data.attendance} أيام</td>
+                            <td style="font-size: 14px; text-align: right; color: #555;">${data.feedback}</td>
+                        </tr>`;
+                }
+            });
+
+            resultHtml += `
+                        </tbody>
+                    </table>
+                </div>`;
+
+            resultArea.innerHTML = resultHtml;
+        }
+    </script>
+</body>
+
+</html>
